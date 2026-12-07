@@ -54,23 +54,23 @@ Set these once in the repository's Settings › Secrets and variables › Action
 2. **Keep a copy of the private key** in a password manager. If it is lost, people can't update until they download a new build by hand.
 3. **GitHub Pages.** In Settings › Pages, set the source to GitHub Actions, so the Site workflow can publish.
 
-## Before the Developer ID certificate exists
+## Without the Developer ID certificate
 
-Releases can be signed with a development certificate instead:
+0.1.0 was signed with a development certificate:
 
 ```bash
 SIGN_IDENTITY="Apple Development" APPLE_TEAM_ID=… Scripts/release.sh v0.1.0
 ```
 
-That build is not notarized. macOS blocks its first open: people open System Settings › Privacy & Security and click **Open Anyway** once. Permissions survive updates because the signing team stays the same, and updates still check the Sparkle signature. Once the Developer ID exists, the next release is notarized and reaches everyone through the updater.
+That build is not notarized. macOS blocks its first open: people open System Settings › Privacy & Security and click **Open Anyway** once. Permissions survive updates because the signing team stays the same, and updates still check the Sparkle signature. From 0.1.1 on, releases are notarized.
 
 ## Releasing by hand
 
 If CI is down, run the same script on a Mac with the Developer ID certificate and the Sparkle key in its keychain:
 
 ```bash
-xcrun notarytool store-credentials halo-notary   # once
-APPLE_TEAM_ID=… NOTARY_PROFILE=halo-notary Scripts/release.sh v0.1.0
+xcrun notarytool store-credentials notary   # once
+APPLE_TEAM_ID=… NOTARY_PROFILE=notary Scripts/release.sh v0.1.1
 ```
 
 Then create the release by hand with `build/release/Halo.dmg` and `build/release/sparkle.json` attached (`gh release create`), and run the Site workflow from the Actions tab.

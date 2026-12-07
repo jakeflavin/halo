@@ -4,6 +4,10 @@ All notable changes to Halo. Versions follow [Semantic Versioning](https://semve
 
 ## [Unreleased]
 
+## [0.1.1]
+
+- Signed with a Developer ID and notarized by Apple, so macOS opens Halo without the Open Anyway step. macOS may ask for camera access once more.
+
 ## [0.1.0]
 
 First public release.

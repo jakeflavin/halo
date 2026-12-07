@@ -27,4 +27,4 @@ Who it's for first: someone on video calls most days, working at a Mac with a bu
 
 ## Business
 
-Personal app first. It may go public on GitHub later, like Chirp, with Sparkle updates and notarization.
+Free and open source (GPL-3.0) on GitHub, notarized, with Sparkle updates.

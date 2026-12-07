@@ -28,7 +28,7 @@ A camera mirror for your Mac's menu bar. Click the ring or press ⌥` and your c
 ## Install
 
 1. Download [Halo.dmg](https://github.com/jakeflavin/halo/releases/latest/download/Halo.dmg) and drag Halo to Applications.
-2. Open Halo. The ring appears in the menu bar. Click it, or press ⌥`. Early releases aren't notarized yet: if macOS says it can't check Halo, open System Settings › Privacy & Security and click **Open Anyway** once.
+2. Open Halo. The ring appears in the menu bar. Click it, or press ⌥`.
 3. Allow camera access when macOS asks.
 
 Halo checks for updates once a day. You can turn this off in Settings › General.

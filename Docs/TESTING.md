@@ -76,7 +76,7 @@ Still to check by hand on the real screen: the Allow drawer's look; adding Halo 
 | dmgbuild makes Halo.dmg (about 4 MB) holding Halo.app, Applications, background and volume icon | Pass |
 | `swift Site/source/render.swift` writes every share image; `check` renders the whole page at 1280 and 390 pt | Pass, looked at |
 | Workflows parse; CI and Site skip while the repository is private | Parsed; not run on GitHub yet |
-| `Scripts/release.sh` end to end | Not run: needs the Sparkle key and, for notarizing, a Developer ID (Docs/RELEASING.md) |
+| `Scripts/release.sh` end to end | Pass: 0.1.0 with a development certificate, 0.1.1 with Developer ID and notarization (run locally) |
 
 Still to check by hand: the DMG window in Finder, light and dark; the site on a phone; the update key and first release.
 
