@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest something Halo should do.
+labels: ["idea"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The task or problem, not the solution yet.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Which part of Halo?
+      options:
+        - Preview (menu bar panel, shortcut)
+        - Mirror window
+        - Close-up (zoom, freeze, compare, ring light)
+        - Meeting check
+        - Snapshots
+        - Capture
+        - Shortcuts and Control Center
+        - Agents (MCP server)
+        - Something new
+  - type: markdown
+    attributes:
+      value: Halo is a Mac app that keeps everything on your Mac. Requests that need a server, an account or another platform are out of scope.

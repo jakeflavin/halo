@@ -1,0 +1,13 @@
+.DS_Store
+build/
+.dd/
+.dd-release/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+.swiftpm/
+HaloKit/.build/
+Config/Local.xcconfig
+dist/
+Halo.xcodeproj/
+brag-output*/

@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "Site/**/*.html"
+        ],
+        "createdAt": "2026-12-07T13:45:25.756Z",
+        "reason": "Halo's signature is the warm ring of light around the preview (Docs/DESIGN.md Signature, the signature); the glow is the product's ring light itself"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "brag-output/composition/index.html"
+        ],
+        "createdAt": "2026-12-07T13:45:25.774Z",
+        "reason": "Halo's signature is the warm ring of light around the preview (Docs/DESIGN.md Signature, the signature); the glow is the product's ring light itself"
+      }
+    ]
+  }
+}

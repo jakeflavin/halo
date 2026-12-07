@@ -1,0 +1,100 @@
+name: Halo
+options:
+  bundleIdPrefix: com.jakeflavin
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  defaultConfig: Debug
+# Versions and signing are in Config/Base.xcconfig (and your own Config/Local.xcconfig).
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: YES
+packages:
+  HaloKit:
+    path: HaloKit
+  # Updates (F-25): the one dependency outside Apple's frameworks, as in Chirp.
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: 2.10.1
+targets:
+  Halo:
+    type: application
+    platform: macOS
+    sources:
+      - path: Halo
+      - path: Shared
+    dependencies:
+      - package: HaloKit
+      - package: Sparkle
+      - target: HaloControls
+        embed: true
+      - target: halo-mcp
+        embed: true
+        copy:
+          destination: executables
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) HALO_APP
+        PRODUCT_BUNDLE_IDENTIFIER: com.jakeflavin.halo
+        PRODUCT_NAME: Halo
+        CODE_SIGN_ENTITLEMENTS: Halo/Halo.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_PREVIEWS: NO
+    info:
+      path: Halo/Info.plist
+      properties:
+        CFBundleDisplayName: Halo
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: "26.0"
+        LSUIElement: true
+        NSCameraUsageDescription: Halo shows your camera so you can see yourself. Video stays on this Mac.
+        NSMicrophoneUsageDescription: Halo checks your microphone level and records sound for clips you make. Audio stays on this Mac.
+        NSCalendarsFullAccessUsageDescription: Halo opens your camera preview a minute before calendar events that have a video link. It never changes your calendar.
+        NSSpeechRecognitionUsageDescription: Halo makes a transcript of your recordings on this Mac.
+        SUFeedURL: https://jakeflavin.github.io/halo/appcast.xml
+        SUPublicEDKey: $(SPARKLE_PUBLIC_KEY)
+        SUEnableAutomaticChecks: true
+        NSHumanReadableCopyright: "Copyright 2026 jakeflavin and contributors. Free software under the GNU GPL version 3."
+  HaloControls:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: HaloControls
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jakeflavin.halo.controls
+        PRODUCT_NAME: HaloControls
+        CODE_SIGN_ENTITLEMENTS: HaloControls/HaloControls.entitlements
+        SKIP_INSTALL: YES
+        ENABLE_PREVIEWS: NO
+    info:
+      path: HaloControls/Info.plist
+      properties:
+        CFBundleDisplayName: Halo
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  halo-mcp:
+    type: tool
+    platform: macOS
+    sources:
+      - path: HaloMCP
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jakeflavin.halo.mcp
+        PRODUCT_NAME: halo-mcp
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        SKIP_INSTALL: YES

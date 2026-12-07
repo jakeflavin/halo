@@ -1,0 +1,72 @@
+name: Bug report
+description: Something in Halo doesn't work the way it should.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Press …
+        3. See …
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Which part of Halo?
+      options:
+        - Preview (menu bar panel, shortcut)
+        - Mirror window
+        - Close-up (zoom, freeze, compare, ring light)
+        - Meeting check (guides, light, mic, before-meeting preview)
+        - Snapshots
+        - Capture (face clip, screen and face bubble, transcript, Copy for AI, trim, GIF)
+        - Shortcuts and Control Center
+        - Agents (MCP server)
+        - Install or updates
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: camera
+    attributes:
+      label: Camera used
+      options:
+        - Built-in
+        - iPhone (Continuity Camera)
+        - USB camera
+        - Not about the camera
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Halo version
+      description: In Finder, select Halo in Applications and choose File › Get Info.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: macOS 26.1
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac
+      placeholder: MacBook Air M2
+  - type: textarea
+    id: log
+    attributes:
+      label: Screenshots or log
+      description: Optional. Check them for anything private, including your face and screen, before you post. Issues are public.
