@@ -1,8 +1,8 @@
 // Settings shared by every build of Halo. XcodeGen attaches this file to the project (project.yml).
 
 // The version people see, and the build number updates compare. Releases set both from the tag.
-MARKETING_VERSION = 0.1.1
-CURRENT_PROJECT_VERSION = 2
+MARKETING_VERSION = 0.1.2
+CURRENT_PROJECT_VERSION = 3
 
 // The public half of the key release updates are signed with (Docs/RELEASING.md). Empty: no update checks.
 SPARKLE_PUBLIC_KEY = 5mX8V5t1bV+znPz+r1LQK9SmJyfCJoCNaaIChvkuxqM=

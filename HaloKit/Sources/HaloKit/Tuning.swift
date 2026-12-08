@@ -6,8 +6,13 @@ public enum Tuning {
 
     /// Default size of the video in the menu bar panel, in points.
     public static let panelVideoSize = CGSize(width: 360, height: 240)
-    /// Smallest and largest panel width when dragging its bottom edge.
+    /// Smallest and largest panel width when resizing it.
     public static let panelWidthRange: ClosedRange<CGFloat> = 280...720
+    /// Points of width that one ⌘+ or ⌘− adds or takes away, on the panel and the mirror.
+    public static let sizeStep: CGFloat = 40
+    /// How far in from the panel's edges a drag resizes it, and the size of the corner areas.
+    public static let resizeEdge: CGFloat = 6
+    public static let resizeCorner: CGFloat = 16
     /// Seconds without the pointer before the control strip fades out.
     public static let controlsFadeDelay: TimeInterval = 2
     /// Default seconds the camera keeps running after the preview closes (F-02 stay warm).

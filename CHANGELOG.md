@@ -4,6 +4,10 @@ All notable changes to Halo. Versions follow [Semantic Versioning](https://semve
 
 ## [Unreleased]
 
+## [0.1.2]
+
+- **Resize the preview:** drag the menu bar panel's bottom edge, either side or a bottom corner. A small grip shows in the bottom-right corner with the controls. ⌘+ and ⌘− make the panel or the mirror bigger or smaller.
+
 ## [0.1.1]
 
 - Signed with a Developer ID and notarized by Apple, so macOS opens Halo without the Open Anyway step. macOS may ask for camera access once more.

@@ -7,6 +7,7 @@ This file records the decided look. Open choices are marked **Open**.
 
 - **The video is the screen.** No title bars, frames or labels around the feed. Corners follow macOS 26 window radius.
 - **Controls on glass (panel layout A, picked).** One strip of icon buttons on Liquid Glass at the bottom of the video: zoom, flip, guides, ring light, snapshot, then pop out after a divider. It fades out 2 s after the pointer leaves. The light dot sits top right. The camera list is in the right-click menu. Icons are SF Symbols.
+- **Resize grip.** The panel's edges and bottom corners resize it with the system resize cursors. A small white two-line grip sits inside the bottom-right corner while the controls show, and fades with them; none over an open drawer.
 - **One hint at a time.** Framing and light hints are a single short line in a glass capsule at the top of the video. Never more than one.
 - **Plain words.** Short sentences, no jokes, no helper paragraphs.
 - **Native.** System font (SF Pro), system controls in Settings, standard menu bar behaviour, standard shortcuts.

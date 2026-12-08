@@ -25,7 +25,7 @@ final class PreviewHostView: NSView {
     var debugRegions: String { overlay.regionList }
     #endif
     private let overlay: OverlayHostingView
-    private let handle = ResizeHandle()
+    private let handles = PanelSize.Edge.allCases.map { ResizeHandle(edge: $0) }
 
     static let cornerRadius: CGFloat = 14
     static let warmLight = NSColor(srgbRed: 1, green: 0.91, blue: 0.78, alpha: 1)
@@ -72,7 +72,7 @@ final class PreviewHostView: NSView {
 
         overlay.sizingOptions = []
         addSubview(overlay)
-        if surface == .panel { addSubview(handle) }
+        if surface == .panel { handles.forEach(addSubview) }
 
         observeModel()
     }
@@ -149,7 +149,7 @@ final class PreviewHostView: NSView {
         CATransaction.commit()
 
         overlay.frame = bounds
-        handle.frame = NSRect(x: 0, y: 0, width: bounds.width, height: 8)
+        for handle in handles { handle.frame = handle.edge.frame(in: bounds) }
     }
 
     private func applyZoomTransform() {
@@ -370,28 +370,91 @@ extension View {
     }
 }
 
-// MARK: - Resize handle
+// MARK: - Resize handles
 
-/// The bottom edge of the panel: drag to resize. The panel keeps the camera's shape and its top edge (F-01).
+extension PanelSize.Edge {
+    /// Where the edge's drag area sits in the panel. Corners sit on top of the edges.
+    func frame(in bounds: NSRect) -> NSRect {
+        let edge = Tuning.resizeEdge, corner = Tuning.resizeCorner
+        return switch self {
+        case .bottom: NSRect(x: corner, y: 0, width: max(0, bounds.width - 2 * corner), height: edge)
+        case .left: NSRect(x: 0, y: corner, width: edge, height: max(0, bounds.height - corner))
+        case .right: NSRect(x: bounds.width - edge, y: corner, width: edge, height: max(0, bounds.height - corner))
+        case .bottomLeft: NSRect(x: 0, y: 0, width: corner, height: corner)
+        case .bottomRight: NSRect(x: bounds.width - corner, y: 0, width: corner, height: corner)
+        }
+    }
+
+    var cursor: NSCursor {
+        switch self {
+        case .bottom: .frameResize(position: .bottom, directions: .all)
+        case .left: .frameResize(position: .left, directions: .all)
+        case .right: .frameResize(position: .right, directions: .all)
+        case .bottomLeft: .frameResize(position: .bottomLeft, directions: .all)
+        case .bottomRight: .frameResize(position: .bottomRight, directions: .all)
+        }
+    }
+}
+
+/// An edge or bottom corner of the panel: drag to resize. The panel keeps the camera's shape, its top edge and its
+/// place under the menu bar icon (F-01). The bottom-right corner shows a small grip while the controls show.
 final class ResizeHandle: NSView {
-    private var startHeight: CGFloat = 0
-    private var startY: CGFloat = 0
+    let edge: PanelSize.Edge
+    private var startWidth: CGFloat = 0
+    private var start: NSPoint = .zero
+    private var showsGrip = false
+
+    init(edge: PanelSize.Edge) {
+        self.edge = edge
+        super.init(frame: .zero)
+        guard edge == .bottomRight else { return }
+        observeModel()
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError() }
+
+    /// Two short diagonal lines with a soft shadow, tucked inside the rounded corner.
+    override func draw(_ dirtyRect: NSRect) {
+        guard showsGrip else { return }
+        let w = bounds.width
+        let path = NSBezierPath()
+        path.move(to: NSPoint(x: w - 11, y: 4)); path.line(to: NSPoint(x: w - 4, y: 11))
+        path.move(to: NSPoint(x: w - 7, y: 4)); path.line(to: NSPoint(x: w - 4, y: 7))
+        path.lineWidth = 1.5
+        path.lineCapStyle = .round
+        let shadow = NSShadow()
+        shadow.shadowColor = .black.withAlphaComponent(0.5)
+        shadow.shadowBlurRadius = 1.5
+        shadow.set()
+        NSColor.white.withAlphaComponent(0.85).setStroke()
+        path.stroke()
+    }
+
+    /// The grip shows with the controls, and not over an open drawer.
+    private func observeModel() {
+        withObservationTracking {
+            let model = AppModel.shared
+            let show = model.controlsVisible && model.drawer == nil
+            if show != showsGrip { showsGrip = show; needsDisplay = true }
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.observeModel() }
+        }
+    }
 
     override func resetCursorRects() {
-        addCursorRect(bounds, cursor: .frameResize(position: .bottom, directions: .all))
+        addCursorRect(bounds, cursor: edge.cursor)
     }
 
     override func mouseDown(with event: NSEvent) {
-        startHeight = (window?.frame.height ?? 0) - AppModel.shared.drawerHeight(on: .panel)
-        startY = NSEvent.mouseLocation.y
+        startWidth = AppModel.shared.panelVideoSize.width
+        start = NSEvent.mouseLocation
     }
 
     override func mouseDragged(with event: NSEvent) {
         guard let panel = window as? PreviewPanel else { return }
-        let ratio = Tuning.panelVideoSize.width / Tuning.panelVideoSize.height
-        var width = (startHeight + (startY - NSEvent.mouseLocation.y)) * ratio
-        width = min(max(width, Tuning.panelWidthRange.lowerBound), Tuning.panelWidthRange.upperBound)
-        AppModel.shared.panelWidth = width.rounded()
+        let now = NSEvent.mouseLocation
+        AppModel.shared.panelWidth = PanelSize.width(dragging: edge, from: startWidth, dx: now.x - start.x, dy: start.y - now.y)
         panel.relayout()
     }
 
@@ -399,7 +462,8 @@ final class ResizeHandle: NSView {
         PreviewController.shared.panelResized(toWidth: AppModel.shared.panelWidth)
     }
 
-    override func isAccessibilityElement() -> Bool { true }
+    override func isAccessibilityElement() -> Bool { edge == .bottomRight }
     override func accessibilityRole() -> NSAccessibility.Role? { .handle }
     override func accessibilityLabel() -> String? { "Resize preview" }
+    override func accessibilityHelp() -> String? { "Drag to resize. Command-plus and Command-minus also change the size." }
 }

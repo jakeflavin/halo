@@ -376,6 +376,17 @@ final class PreviewController {
         model.panelWidth = width
     }
 
+    /// ⌘+ and ⌘− make the open surface bigger or smaller (F-01, F-03).
+    func resizeStep(bigger: Bool) {
+        switch model.surface {
+        case .panel:
+            model.panelWidth = PanelSize.stepped(model.panelVideoSize.width, bigger: bigger)
+            panel.relayout()
+        case .mirror: mirror.resizeStep(bigger: bigger)
+        case nil: break
+        }
+    }
+
     // MARK: Keys
 
     /// Keys on either surface (F-05, F-06, F-07, F-18, F-19). Returns false for keys it doesn't use.
@@ -388,6 +399,10 @@ final class PreviewController {
         }
         if flags == .command, key == "r" {
             Recorder.toggleFaceClip()
+            return true
+        }
+        if flags == .command || flags == [.command, .shift], ["+", "=", "-", "_"].contains(key) {
+            resizeStep(bigger: key == "+" || key == "=")
             return true
         }
         if flags == .command || flags == [.command, .option], key == "s" {

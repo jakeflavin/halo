@@ -123,6 +123,24 @@ final class MirrorWindow: NSPanel {
         PreviewController.shared.ringLight.update()
     }
 
+    /// ⌘+ and ⌘−: grows or shrinks by one step, keeping the top-left corner and the shape, and staying on screen.
+    /// Not while a drawer is open, like edge resizing.
+    func resizeStep(bigger: Bool) {
+        guard isVisible, model.drawer == nil else { return }
+        let ratio = model.mirrorShape.aspectRatio
+        let visible = (screen ?? NSScreen.main)?.visibleFrame ?? frame
+        let largest = min(visible.width, visible.height * ratio)
+        let width = min(max(frame.width + (bigger ? Tuning.sizeStep : -Tuning.sizeStep), Tuning.mirrorMinWidth), largest).rounded()
+        let height = (width / ratio).rounded()
+        var target = NSRect(x: frame.minX, y: frame.maxY - height, width: width, height: height)
+        target.origin.x = min(max(target.minX, visible.minX), visible.maxX - width)
+        target.origin.y = min(max(target.minY, visible.minY), visible.maxY - height)
+        setFrame(target, display: true)
+        host.needsLayout = true
+        saveFrame()
+        PreviewController.shared.ringLight.update()
+    }
+
     func saveFrame() {
         guard isVisible else { return }
         var frames = UserDefaults.standard.dictionary(forKey: AppModel.Keys.mirrorFrames) as? [String: String] ?? [:]
