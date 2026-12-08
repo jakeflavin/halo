@@ -37,7 +37,7 @@ AC
 - Left click opens and closes the panel. Esc or a click elsewhere closes it.
 - Right click (or Control-click) opens a menu: camera list, Pop Out Mirror, Ring Light, Settings…, Quit.
 - Controls (zoom, flip, guides, light, snapshot, pop out) sit on the video in a glass strip that fades out after 2 s *(starting value)* without the pointer, and back in on hover.
-- The panel can be resized by dragging its bottom edge; the size is remembered.
+- The panel can be resized by dragging its bottom edge, either side or a bottom corner, 280 to 720 pt wide *(starting value)*. It keeps the camera's shape and stays under the menu bar icon. A small grip shows in the bottom-right corner while the controls show. ⌘+ and ⌘− make it bigger or smaller. The size is remembered.
 - The menu bar icon shows a filled state while the camera is on.
 
 ### F-02 Fast start
@@ -56,7 +56,7 @@ Pop the preview out into its own floating window.
 AC
 - From the panel's pop-out button, the right-click menu, or the mirror window's own shortcut if you set one (F-04).
 - Floats above other windows (setting: Float on top, on by default) and on every Space, including next to full-screen apps.
-- Shapes: rectangle or circle. Resizable from any edge with the camera's aspect ratio kept; the circle stays a circle.
+- Shapes: rectangle or circle. Resizable from any edge with the camera's aspect ratio kept; the circle stays a circle. ⌘+ and ⌘− make it bigger or smaller, keeping its top-left corner.
 - Drag anywhere on the video to move. Snaps to screen corners. Position, size and shape are remembered per display.
 - Has the same controls as the panel. Closing it stops the camera (after stay warm).
 - **Hidden from screen sharing and recordings:** the mirror window, the panel and the ring light never show in a shared screen or a screen recording (setting, on by default). Checked with a real Zoom or Meet screen share and with macOS screen recording; see ARCHITECTURE.md for why this needs checking on every macOS release.

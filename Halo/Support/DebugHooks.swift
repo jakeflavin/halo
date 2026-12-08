@@ -57,6 +57,8 @@ enum DebugHooks {
         switch command {
         case "open": PreviewController.shared.open(.panel)
         case "showcontrols": model.controlsVisible = true
+        case "bigger": PreviewController.shared.resizeStep(bigger: true)
+        case "smaller": PreviewController.shared.resizeStep(bigger: false)
         case let c where c.hasPrefix("width:"):
             if let w = Double(c.dropFirst(6)) { PreviewController.shared.panelResized(toWidth: w); PreviewController.shared.panel.relayout() }
         case "close": PreviewController.shared.close()
